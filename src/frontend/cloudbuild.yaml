@@ -1,0 +1,30 @@
+# Cloud Build configuration for novacart-frontend container image.
+# Uses CLOUD_LOGGING_ONLY so builds work without requiring a GCS log bucket.
+#
+# Run from repository root:
+#   CLOUDSDK_AUTH_ACCESS_TOKEN=$(gcloud auth application-default print-access-token) \
+#     gcloud builds submit src/frontend \
+#       --project=<YOUR_GCP_PROJECT_ID> \
+#       --region=<YOUR_GCP_REGION> \
+#       --config=src/frontend/cloudbuild.yaml \
+#       --substitutions=_IMAGE_URI=<YOUR_GCP_REGION>-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/novacart-alloydb-express/frontend:v1
+
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "Dockerfile"
+      - "-t"
+      - "${_IMAGE_URI}"
+      - "."
+
+images:
+  - "${_IMAGE_URI}"
+
+substitutions:
+  _IMAGE_URI: "us-west1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/novacart-alloydb-express/frontend:v1"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8

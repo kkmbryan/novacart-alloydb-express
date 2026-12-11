@@ -1,0 +1,103 @@
+# ==============================================================================
+# Terraform & Infrastructure State
+# ==============================================================================
+.terraform/
+*.tfstate*
+infra/terraform/terraform.tfvars
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ==============================================================================
+# Python (Backend & Data Pipeline)
+# ==============================================================================
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+data_pipeline/.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+
+# ==============================================================================
+# Node.js / Next.js (Frontend)
+# ==============================================================================
+node_modules/
+.next/
+out/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.vercel/
+
+# ==============================================================================
+# Environment Variables, Credentials & Secrets
+# ==============================================================================
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*-sa-key.json
+*service-account*.json
+credentials.json
+application_default_credentials.json
+
+# ==============================================================================
+# Data Pipeline Caches, Staging Artifacts & Local Media
+# ==============================================================================
+data_pipeline/cache/
+data_pipeline/staging/
+data_pipeline/raw/
+data_pipeline/images/
+data_pipeline/output/
+tmp/
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.tar.gz
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.webp
+!docs/**/*.png
+!docs/**/*.jpg
+
+# ==============================================================================
+# OS & Editor Artifacts
+# ==============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.log

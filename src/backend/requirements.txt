@@ -1,0 +1,29 @@
+# NovaCart Private FastAPI Search, AI Functions & Direct Iceberg Microservice
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-multipart>=0.0.17
+
+# Google Cloud AlloyDB Express PG18 (PSC / Public DNS + IAM Auth + mTLS + psycopg_pool)
+google-cloud-alloydb-connector>=1.14.0
+psycopg[binary]>=3.2.0
+psycopg-pool>=3.2.0
+pgvector>=0.3.6
+
+# Optional Valkey Cache Adapter (default CACHE_BACKEND=memory uses zero external infra)
+redis>=5.2.0
+google-auth>=2.35.0
+
+# App-Tier Vertex AI (Split Profile A Embeddings + Edge Rescue), GCS & Cloud Vision
+google-genai>=1.10.0
+google-cloud-storage>=2.18.0
+httpx>=0.27.2
+
+# Vector & Image Processing (100% English — zero CJK tokenizer deps)
+numpy>=1.26.4
+Pillow>=10.4.0
+
+# Testing (dev/CI)
+pytest>=8.3.0
+pytest-asyncio>=0.24.0

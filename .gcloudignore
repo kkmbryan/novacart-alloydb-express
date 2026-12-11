@@ -1,0 +1,11 @@
+#!include:.gitignore
+.git/
+.gcloudignore
+infra/
+docs/
+tests/
+data_pipeline/cache/
+data_pipeline/.venv/
+src/backend/.venv/
+src/frontend/node_modules/
+src/frontend/.next/

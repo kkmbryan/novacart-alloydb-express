@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.turbo/
+.git/
+*.log
+.env
+.env.*
+coverage/

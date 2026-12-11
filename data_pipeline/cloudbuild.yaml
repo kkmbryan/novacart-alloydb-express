@@ -1,0 +1,31 @@
+# Cloud Build configuration for novacart-pipeline-job container image.
+# Uses CLOUD_LOGGING_ONLY so builds work cleanly with default or least-privilege
+# Cloud Build service accounts without requiring a GCS log bucket.
+#
+# Run from repository root:
+#   CLOUDSDK_AUTH_ACCESS_TOKEN=$(gcloud auth application-default print-access-token) \
+#     gcloud builds submit \
+#       --project=<YOUR_GCP_PROJECT_ID> \
+#       --region=us-west1 \
+#       --config=data_pipeline/cloudbuild.yaml \
+#       --substitutions=_IMAGE_URI=us-west1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/novacart-alloydb-express/pipeline:v1 .
+
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "data_pipeline/Dockerfile"
+      - "-t"
+      - "${_IMAGE_URI}"
+      - "."
+
+images:
+  - "${_IMAGE_URI}"
+
+substitutions:
+  _IMAGE_URI: "us-west1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/novacart-alloydb-express/pipeline:v1"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8

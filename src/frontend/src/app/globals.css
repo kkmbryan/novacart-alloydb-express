@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sleek scrollbars for Architect X-Ray Drawer and preset ribbons */
+  .xray-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .xray-scroll::-webkit-scrollbar-track {
+    background: #0b1520;
+  }
+  .xray-scroll::-webkit-scrollbar-thumb {
+    background: #28415a;
+    border-radius: 9999px;
+  }
+  .xray-scroll::-webkit-scrollbar-thumb:hover {
+    background: #3a5c7d;
+  }
+
+  .strip-scroll::-webkit-scrollbar {
+    height: 5px;
+  }
+  .strip-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .strip-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+}

@@ -1,0 +1,53 @@
+# Copy to terraform.tfvars (git-ignored) and customize for your GCP project.
+project_id = "your-gcp-project-id"
+region     = "us-west1"
+
+# Dedicated isolated VPC (does not modify existing VPCs in the target project)
+vpc_name           = "novacart-express-vpc"
+egress_subnet_cidr = "10.224.0.0/24"
+psc_subnet_cidr    = "10.224.1.0/24"
+psc_endpoint_ip    = "10.224.1.2"
+
+# AlloyDB Express (PostgreSQL 18) identifiers
+# Stage 1: Leave alloydb_psc_service_attachment, alloydb_psc_dns_name, and alloydb_instance_uri empty.
+# Stage 2: Run scripts/provision_express.sh, copy the returned PSC values below, and re-run terraform apply.
+alloydb_cluster_id             = "novacart-express-cluster"
+alloydb_instance_id            = "novacart-express-primary"
+alloydb_db_name                = "novacart_search"
+alloydb_instance_uri           = ""
+alloydb_psc_service_attachment = ""
+alloydb_psc_dns_name                  = ""
+alloydb_public_dns_name               = ""
+alloydb_cluster_service_account_email = ""
+
+# Private UBLA GCS bucket (public_access_prevention = enforced) & Artifact Registry
+# Optional override; leave empty or omit to default to "<project_id>-novacart-express-assets".
+gcs_bucket_name           = ""
+artifact_registry_repo_id = "novacart-alloydb-express"
+
+# Placeholder container images for Phase 1; updated to built Artifact Registry images in Phases 2-4
+backend_image  = "us-docker.pkg.dev/cloudrun/container/hello"
+frontend_image = "us-docker.pkg.dev/cloudrun/container/hello"
+pipeline_image = "us-docker.pkg.dev/cloudrun/container/hello"
+
+# Frontend authentication mode:
+#   - "iap"       (default): Cloud Run Built-in IAP. Zero `allUsers` IAM bindings;
+#                            recommended for organizations enforcing Domain Restricted
+#                            Sharing (`constraints/iam.allowedPolicyMemberDomains`).
+#   - "app_login":           Customer username/password login backed by Secret Manager
+#                            (`novacart-express-app-auth-users`) with signed HttpOnly sessions.
+#                            Requires the target project to permit `allUsers` on the
+#                            Frontend Cloud Run service (Backend stays 100% private IAM).
+frontend_auth_mode = "iap"
+
+# Signed session cookie lifetime in hours (used only when frontend_auth_mode = "app_login"; 1..168)
+# app_auth_session_ttl_hours = 12
+
+# Secret Manager version of `novacart-express-app-auth-users` mounted in `app_login` mode.
+# app_auth_users_secret_version = "latest"
+
+# Principals authorized through Cloud Run Built-in IAP (used only when frontend_auth_mode = "iap").
+iap_authorized_members = [
+  "domain:example.com",
+  "user:admin@example.com",
+]

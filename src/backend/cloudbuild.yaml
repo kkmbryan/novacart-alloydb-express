@@ -1,0 +1,29 @@
+# Cloud Build configuration for NovaCart private FastAPI backend container image.
+# Uses CLOUD_LOGGING_ONLY so builds work without requiring a separate GCS log bucket.
+#
+# Run from repository root:
+#   gcloud builds submit src/backend \
+#     --project=<YOUR_GCP_PROJECT_ID> \
+#     --region=<YOUR_GCP_REGION> \
+#     --config=src/backend/cloudbuild.yaml \
+#     --substitutions=_IMAGE_URI=<YOUR_GCP_REGION>-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/novacart-alloydb-express/backend:v1
+
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "Dockerfile"
+      - "-t"
+      - "${_IMAGE_URI}"
+      - "."
+
+images:
+  - "${_IMAGE_URI}"
+
+substitutions:
+  _IMAGE_URI: "us-west1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/novacart-alloydb-express/backend:v1"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ncGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B3F4A" />
+      <stop offset="100%" stop-color="#0F5C6E" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ncGrad)" />
+  <path d="M18 46V18h7.5l13 17.5V18H46v28h-7.5l-13-17.5V46H18z" fill="#FFFFFF" />
+  <circle cx="47.5" cy="16.5" r="5" fill="#D96B27" />
+</svg>
